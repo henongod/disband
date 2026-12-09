@@ -1,5 +1,5 @@
 import {
-  RefObject, useCallback, useEffect,
+  RefObject, useCallback, useEffect, useMemo,
 } from 'react';
 
 import { Circle, Trash } from 'lucide-react';
@@ -104,10 +104,10 @@ function TimelinePanel({
     windowEnd,
   });
 
-  const quarterBarTimestamps = barMarkers
+  const quarterBarTimestamps = useMemo(() => barMarkers
     .filter((m) => m.variant === 'whole' || m.variant === 'quarter')
     .map((m) => m.timestamp)
-    .sort((a, b) => a - b);
+    .sort((a, b) => a - b), [barMarkers]);
 
   const getSnappedQuarterEndMs = useCallback((rawStartMs: number, rawEndMs: number) => {
     const nextQuarterMs = quarterBarTimestamps.find(
