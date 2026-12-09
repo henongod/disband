@@ -28,7 +28,7 @@ interface EngineState {
   setPlaybackSpeed: (speed: number) => void;
 }
 
-const useEngineStore = create<EngineState>((set) => ({
+const useEngineStore = create<EngineState>((set, get) => ({
   api: null,
   setApi: (api) => set({ api }),
 
@@ -36,7 +36,9 @@ const useEngineStore = create<EngineState>((set) => ({
   setIsPlaying: (isPlaying) => set({ isPlaying }),
 
   currentMs: 0,
-  setCurrentMs: (current) => set({ currentMs: current }),
+  setCurrentMs: (current) => {
+    if (!Object.is(get().currentMs, current)) set({ currentMs: current });
+  },
   endMs: 0,
   setEndMs: (end) => set({ endMs: end }),
 
